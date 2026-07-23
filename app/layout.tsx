@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const publicBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const publicSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://jiuyu-fangzhou-world-2026.yummy-flute-5286.chatgpt.site";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(publicSiteUrl),
   title: "九域方舟 · 世界观设定集",
   description:
     "世界树、九元素大陆与方舟堡的奇幻塔防史诗。阅读三界历史、九位英雄与九座大陆的完整设定。",
@@ -13,7 +19,7 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     images: [
       {
-        url: "/og.png",
+        url: `${publicBasePath}/og.png`,
         width: 1731,
         height: 909,
         alt: "九域方舟世界观设定集",
@@ -24,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "九域方舟 · 世界观设定集",
     description: "世界树、九元素大陆与方舟堡的奇幻塔防史诗。",
-    images: ["/og.png"],
+    images: [`${publicBasePath}/og.png`],
   },
 };
 

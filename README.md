@@ -24,6 +24,17 @@ npm run lint
 npm test
 ```
 
+## GitHub Pages 静态构建
+
+PowerShell：
+
+```powershell
+$env:GITHUB_PAGES_REPO='jiuyu-fangzhou-world'
+$env:NEXT_PUBLIC_BASE_PATH='/jiuyu-fangzhou-world'
+$env:NEXT_PUBLIC_SITE_URL='https://zhuoge-ouyang.github.io/jiuyu-fangzhou-world/'
+npm run build:static
+```
+
 ## 数据来源
 
 公开内容快照位于 `content/world.json` 与 `content/continents.json`。更新设定时，应从主项目已确认的版本重新复制，再执行完整构建与只读测试。

@@ -65,6 +65,7 @@ const world = worldSource as {
 };
 
 const continents = Object.values(continentsSource) as Continent[];
+const publicBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const realmLabels = {
   upper: {
@@ -152,7 +153,7 @@ export default function Home() {
       <section className="hero" id="top">
         <Image
           className="hero-image"
-          src="/images/banner_worldtree.png"
+          src={`${publicBasePath}/images/banner_worldtree.png`}
           alt="金色世界树连接云端与深渊根域"
           fill
           priority
